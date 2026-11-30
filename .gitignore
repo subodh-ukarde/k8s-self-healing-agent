@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+ai-agents/k8s/secret.yaml
+*.pem
+*.key
+kubeconfig*
+
+# Runtime state and command output
+self_healing_state.json
+*.log
+*.txt
+!requirements.txt
+!START-DEMO.txt

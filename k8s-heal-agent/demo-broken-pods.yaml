@@ -1,0 +1,53 @@
+# Broken workloads for testing on kind/minikube:  kubectl create ns demo && kubectl apply -f demo-broken-pods.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: bad-image, namespace: demo}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: bad-image}}
+  template:
+    metadata: {labels: {app: bad-image}}
+    spec: {containers: [{name: c, image: "nginx:does-not-exist"}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: oom, namespace: demo}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: oom}}
+  template:
+    metadata: {labels: {app: oom}}
+    spec:
+      containers:
+        - name: c
+          image: python:3.12-slim
+          command: ["python", "-c", "x=bytearray(500*1024*1024); import time; time.sleep(99)"]
+          resources: {limits: {memory: 50Mi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: missing-config, namespace: demo}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: missing-config}}
+  template:
+    metadata: {labels: {app: missing-config}}
+    spec:
+      containers:
+        - name: c
+          image: nginx
+          env: [{name: DB_PASS, valueFrom: {secretKeyRef: {name: nope, key: pass}}}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: dep-down, namespace: demo}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: dep-down}}
+  template:
+    metadata: {labels: {app: dep-down}}
+    spec:
+      containers:
+        - name: c
+          image: busybox
+          command: ["sh", "-c", "echo 'ERROR connection refused to postgres:5432'; sleep 2; exit 1"]

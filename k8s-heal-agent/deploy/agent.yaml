@@ -1,0 +1,57 @@
+# Self-healing agent. Defaults to DRY_RUN=true: edit the ConfigMap to turn real actions on.
+apiVersion: v1
+kind: Namespace
+metadata: {name: heal-agent}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: heal-agent, namespace: heal-agent}
+---
+# Least privilege: read pods/logs/events everywhere it is bound, patch only workloads, delete pods.
+# Bind with a RoleBinding per watched namespace (below), never a ClusterRoleBinding.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: heal-agent}
+rules:
+  - {apiGroups: [""], resources: [pods, pods/log, events], verbs: [get, list]}
+  - {apiGroups: [""], resources: [pods], verbs: [delete]}
+  - {apiGroups: [apps], resources: [deployments, statefulsets, daemonsets], verbs: [get, patch]}
+  - {apiGroups: [apps], resources: [deployments/scale, statefulsets/scale], verbs: [get, patch, update]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: heal-agent, namespace: demo}   # repeat for each namespace in WATCH_NAMESPACES
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: heal-agent}
+subjects: [{kind: ServiceAccount, name: heal-agent, namespace: heal-agent}]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: heal-agent, namespace: heal-agent}
+data:
+  WATCH_NAMESPACES: "demo"
+  DRY_RUN: "true"
+  MAX_ACTIONS_PER_HOUR: "2"
+  MAX_REPLICAS: "5"
+---
+# Create first:  kubectl -n heal-agent create secret generic heal-agent-secrets \
+#   --from-literal=ANTHROPIC_API_KEY=... --from-literal=SLACK_WEBHOOK_URL=...
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: heal-agent, namespace: heal-agent}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: heal-agent}}
+  template:
+    metadata: {labels: {app: heal-agent}}
+    spec:
+      serviceAccountName: heal-agent
+      containers:
+        - name: agent
+          image: heal-agent:latest
+          envFrom:
+            - configMapRef: {name: heal-agent}
+            - secretRef: {name: heal-agent-secrets}
+          volumeMounts: [{name: data, mountPath: /data}]
+          resources: {requests: {cpu: 50m, memory: 128Mi}, limits: {memory: 256Mi}}
+      volumes: [{name: data, emptyDir: {}}]
