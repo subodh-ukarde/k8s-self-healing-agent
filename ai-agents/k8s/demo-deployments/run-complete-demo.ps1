@@ -104,7 +104,7 @@ Write-Host ""
 
 # Run monitoring script
 Set-Location C:\aks-ai-agent
-C:\Python311\python.exe -u test_step1_monitoring.py
+python -u run_agent.py
 
 # ============================================================================
 # STEP 5: Show actions

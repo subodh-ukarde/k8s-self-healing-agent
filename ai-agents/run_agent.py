@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test Step 1: Monitor and Notify Failures"""
+"""Entry point: one monitoring pass (detect -> AI analysis -> notify -> self-heal). Run by the CronJob."""
 
 import os
 from dotenv import load_dotenv
@@ -7,7 +7,7 @@ load_dotenv()
 
 from agent import monitor_and_notify_failures
 
-print("Testing Step 1: Monitor and Notify Failures")
+print("AKS AI agent: monitoring pass")
 print("=" * 50)
 
 NAMESPACES = [os.getenv("K8S_NAMESPACE", "default")]

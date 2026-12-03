@@ -97,8 +97,8 @@ Write-Host "   kubectl get pods -n $Namespace --context $Context" -ForegroundCol
 Write-Host ""
 
 Write-Host "3. Run self-healing test:" -ForegroundColor White
-Write-Host "   cd C:\aks-ai-agent" -ForegroundColor Cyan
-Write-Host "   C:\Python311\python.exe -u test_step1_monitoring.py" -ForegroundColor Cyan
+Write-Host "   cd ai-agents" -ForegroundColor Cyan
+Write-Host "   python -u run_agent.py" -ForegroundColor Cyan
 Write-Host ""
 
 Write-Host "4. Watch self-healing in action:" -ForegroundColor White
