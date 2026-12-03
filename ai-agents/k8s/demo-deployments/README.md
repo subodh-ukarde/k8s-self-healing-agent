@@ -13,7 +13,6 @@ Easy-to-demonstrate Kubernetes deployments for self-healing showcase.
 | `simple-demo.yaml` | **Master file (2 scenarios)** ⭐ |
 | `setup-demo.ps1` | Automated setup script |
 | `cleanup-demo.ps1` | Cleanup script |
-| `SIMPLE-DEMO-GUIDE.md` | **Quick demo guide (3 min)** ⭐ |
 | `README.md` | This file |
 
 ---
@@ -24,8 +23,8 @@ Easy-to-demonstrate Kubernetes deployments for self-healing showcase.
 
 ```powershell
 # They're already deployed! Just run the test:
-cd C:\aks-ai-agent
-C:\Python311\python.exe -u test_step1_monitoring.py
+cd ai-agents
+python -u run_agent.py
 ```
 
 ### Option 2: Fresh Deployment
@@ -41,8 +40,8 @@ kubectl apply -f simple-demo.yaml --context aks-ai-agent-demo
 Start-Sleep -Seconds 90
 
 # Run self-healing
-cd C:\aks-ai-agent
-C:\Python311\python.exe -u test_step1_monitoring.py
+cd ai-agents
+python -u run_agent.py
 ```
 
 ---
@@ -154,13 +153,13 @@ kubectl get pods -n default --context aks-ai-agent-demo --watch
 
 ### Run Self-Healing
 ```powershell
-cd C:\aks-ai-agent
-C:\Python311\python.exe -u test_step1_monitoring.py
+cd ai-agents
+python -u run_agent.py
 ```
 
 ### View Statistics
 ```powershell
-C:\Python311\python.exe view_self_healing_stats.py
+python view_self_healing_stats.py
 ```
 
 ---
@@ -176,5 +175,4 @@ C:\Python311\python.exe view_self_healing_stats.py
 
 **Demo is ready! Run the test to see self-healing in action!** 🎉
 
-**Read:** `SIMPLE-DEMO-GUIDE.md` for complete walkthrough
 

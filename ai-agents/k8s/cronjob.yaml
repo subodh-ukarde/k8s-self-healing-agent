@@ -14,7 +14,7 @@ metadata:
   namespace: platform-ops
 spec:
   schedule: "*/5 * * * *"        # every 5 minutes
-  timeZone: "Europe/London"
+  timeZone: "Etc/UTC"
   concurrencyPolicy: Forbid       # skip run if previous is still running
   successfulJobsHistoryLimit: 3
   failedJobsHistoryLimit: 3

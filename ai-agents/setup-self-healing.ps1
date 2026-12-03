@@ -14,7 +14,7 @@ if (-not (Test-Path ".env")) {
 }
 
 Write-Host "Step 1: Installing python-dateutil dependency..." -ForegroundColor Green
-C:\Python311\python.exe -m pip install python-dateutil>=2.8.0 --trusted-host pypi.org --trusted-host pypi.python.org --trusted-host files.pythonhosted.org
+python -m pip install python-dateutil>=2.8.0 --trusted-host pypi.org --trusted-host pypi.python.org --trusted-host files.pythonhosted.org
 
 Write-Host ""
 Write-Host "Step 2: Configuring self-healing settings..." -ForegroundColor Green
@@ -59,7 +59,7 @@ Write-Host "(No actual changes will be made)" -ForegroundColor Yellow
 Write-Host ""
 
 # Run test
-C:\Python311\python.exe -u test_step1_monitoring.py
+python -u run_agent.py
 
 Write-Host ""
 Write-Host "========================================" -ForegroundColor Cyan

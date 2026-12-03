@@ -38,8 +38,8 @@ SELF_HEALING_DRY_RUN=yes
 Run the monitoring test to see what actions would be taken:
 
 ```powershell
-cd C:\aks-ai-agent
-C:\Python311\python.exe -u test_step1_monitoring.py
+cd ai-agents
+python -u run_agent.py
 ```
 
 You'll see output like:
