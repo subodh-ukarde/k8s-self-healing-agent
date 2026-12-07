@@ -1,6 +1,6 @@
 # Kubernetes self-healing AI agent
 
-[![CI](https://github.com/ukardesubodh-hash/k8s-self-healing-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/ukardesubodh-hash/k8s-self-healing-agent/actions/workflows/ci.yml)
+[![CI](https://github.com/subodh-ukarde/k8s-self-healing-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/subodh-ukarde/k8s-self-healing-agent/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![Kubernetes](https://img.shields.io/badge/kubernetes-AKS%20%7C%20kind-326ce5) ![License](https://img.shields.io/badge/license-MIT-green)
 
 An AIOps agent that watches Kubernetes workloads, explains failures with an LLM, alerts the on-call channel with the fix, and applies **guarded** self-healing actions (restart, scale, retry) without waking anyone up.
